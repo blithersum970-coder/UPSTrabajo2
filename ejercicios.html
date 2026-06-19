@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Completo de Geometría Analítica</title>
+
+<style>
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.quiz-container{
+    max-width:950px;
+    margin:auto;
+}
+
+.pregunta{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0px 0px 12px rgba(0,0,0,0.3);
+}
+
+h2{
+    color:#38bdf8;
+}
+
+.opcion{
+    background:#334155;
+    padding:15px;
+    margin-top:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.opcion:hover{
+    background:#475569;
+}
+
+.correcta{
+    background:#16a34a !important;
+}
+
+.incorrecta{
+    background:#dc2626 !important;
+}
+
+.respuesta{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+
+    
+<h1>Ejercicios Avanzados de Geometría Analítica</h1>
+
+<div class="quiz-container">
+
+<!-- 1 -->
+<div class="pregunta">
+<h2>1. Distancia entre puntos</h2>
+<p>A(3,-2) y B(-5,4)</p>
+<div class="opcion" onclick="verificar(this,false,1)">8</div>
+<div class="opcion" onclick="verificar(this,true,1)">10√</div>
+<div class="opcion" onclick="verificar(this,false,1)">12</div>
+<div class="respuesta" id="respuesta1"></div>
+</div>
+
+<!-- 2 -->
+<div class="pregunta">
+<h2>2. Pendiente</h2>
+<p>P(2,5) y Q(-4,-7)</p>
+<div class="opcion" onclick="verificar(this,false,2)">3</div>
+<div class="opcion" onclick="verificar(this,true,2)">2</div>
+<div class="opcion" onclick="verificar(this,false,2)">-2</div>
+<div class="respuesta" id="respuesta2"></div>
+</div>
+
+<!-- 3 -->
+<div class="pregunta">
+<h2>3. Ecuación de la recta</h2>
+<p>m=3, pasa por (2,1)</p>
+<div class="opcion" onclick="verificar(this,true,3)">y = 3x - 5</div>
+<div class="opcion" onclick="verificar(this,false,3)">y = 3x + 5</div>
+<div class="opcion" onclick="verificar(this,false,3)">y = x + 2</div>
+<div class="respuesta" id="respuesta3"></div>
+</div>
+
+<!-- 4 -->
+<div class="pregunta">
+<h2>4. Paralelismo</h2>
+<p>4x - 2y + 7 = 0</p>
+<div class="opcion" onclick="verificar(this,false,4)">x + y = 0</div>
+<div class="opcion" onclick="verificar(this,true,4)">8x - 4y + 9 = 0</div>
+<div class="opcion" onclick="verificar(this,false,4)">x - y = 0</div>
+<div class="respuesta" id="respuesta4"></div>
+</div>
+
+<!-- 5 -->
+<div class="pregunta">
+<h2>5. Perpendicularidad</h2>
+<p>m = -5/2</p>
+<div class="opcion" onclick="verificar(this,false,5)">-2/5</div>
+<div class="opcion" onclick="verificar(this,true,5)">2/5</div>
+<div class="opcion" onclick="verificar(this,false,5)">5/2</div>
+<div class="respuesta" id="respuesta5"></div>
+</div>
+
+<!-- 6 -->
+<div class="pregunta">
+<h2>6. Traslación</h2>
+<p>A(-3,6) → derecha 5 abajo 4</p>
+<div class="opcion" onclick="verificar(this,true,6)">(2,2)</div>
+<div class="opcion" onclick="verificar(this,false,6)">(-8,10)</div>
+<div class="opcion" onclick="verificar(this,false,6)">(2,-2)</div>
+<div class="respuesta" id="respuesta6"></div>
+</div>
+
+<!-- 7 -->
+<div class="pregunta">
+<h2>7. Cónica</h2>
+<p>x² + y² - 16 = 0</p>
+<div class="opcion" onclick="verificar(this,true,7)">Circunferencia</div>
+<div class="opcion" onclick="verificar(this,false,7)">Parábola</div>
+<div class="opcion" onclick="verificar(this,false,7)">Hipérbola</div>
+<div class="respuesta" id="respuesta7"></div>
+</div>
+
+<!-- 8 -->
+<div class="pregunta">
+<h2>8. Distancia</h2>
+<p>(0,0) y (6,8)</p>
+<div class="opcion" onclick="verificar(this,true,8)">10</div>
+<div class="opcion" onclick="verificar(this,false,8)">12</div>
+<div class="opcion" onclick="verificar(this,false,8)">14</div>
+<div class="respuesta" id="respuesta8"></div>
+</div>
+
+<!-- 9 -->
+<div class="pregunta">
+<h2>9. Pendiente</h2>
+<p>(1,1) y (3,5)</p>
+<div class="opcion" onclick="verificar(this,true,9)">2</div>
+<div class="opcion" onclick="verificar(this,false,9)">3</div>
+<div class="opcion" onclick="verificar(this,false,9)">-2</div>
+<div class="respuesta" id="respuesta9"></div>
+</div>
+
+<!-- 10 -->
+<div class="pregunta">
+<h2>10. Recta</h2>
+<p>m=1, b=2</p>
+<div class="opcion" onclick="verificar(this,true,10)">y=x+2</div>
+<div class="opcion" onclick="verificar(this,false,10)">y=x-2</div>
+<div class="opcion" onclick="verificar(this,false,10)">y=2x+1</div>
+<div class="respuesta" id="respuesta10"></div>
+</div>
+
+<!-- 11 -->
+<div class="pregunta">
+<h2>11. Paralelas</h2>
+<p>m=3</p>
+<div class="opcion" onclick="verificar(this,true,11)">m=3</div>
+<div class="opcion" onclick="verificar(this,false,11)">m=-3</div>
+<div class="opcion" onclick="verificar(this,false,11)">m=1/3</div>
+<div class="respuesta" id="respuesta11"></div>
+</div>
+
+<!-- 12 -->
+<div class="pregunta">
+<h2>12. Perpendicular</h2>
+<p>m=4</p>
+<div class="opcion" onclick="verificar(this,false,12)">4</div>
+<div class="opcion" onclick="verificar(this,true,12)">-1/4</div>
+<div class="opcion" onclick="verificar(this,false,12)">1/4</div>
+<div class="respuesta" id="respuesta12"></div>
+</div>
+
+<!-- 13 -->
+<div class="pregunta">
+<h2>13. Traslación</h2>
+<p>(2,3) izquierda 2</p>
+<div class="opcion" onclick="verificar(this,true,13)">(0,3)</div>
+<div class="opcion" onclick="verificar(this,false,13)">(4,3)</div>
+<div class="opcion" onclick="verificar(this,false,13)">(2,5)</div>
+<div class="respuesta" id="respuesta13"></div>
+</div>
+
+<!-- 14 -->
+<div class="pregunta">
+<h2>14. Cónica</h2>
+<p>(x²/9)+(y²/4)=1</p>
+<div class="opcion" onclick="verificar(this,true,14)">Elipse</div>
+<div class="opcion" onclick="verificar(this,false,14)">Hipérbola</div>
+<div class="opcion" onclick="verificar(this,false,14)">Parábola</div>
+<div class="respuesta" id="respuesta14"></div>
+</div>
+
+<!-- 15 -->
+<div class="pregunta">
+<h2>15. Pendiente</h2>
+<p>(-2,4) y (2,0)</p>
+<div class="opcion" onclick="verificar(this,true,15)">-1</div>
+<div class="opcion" onclick="verificar(this,false,15)">1</div>
+<div class="opcion" onclick="verificar(this,false,15)">2</div>
+<div class="respuesta" id="respuesta15"></div>
+</div>
+
+<!-- 16 -->
+<div class="pregunta">
+<h2>16. Recta</h2>
+<p>y = -2x + 3</p>
+<div class="opcion" onclick="verificar(this,true,16)">descendente</div>
+<div class="opcion" onclick="verificar(this,false,16)">horizontal</div>
+<div class="opcion" onclick="verificar(this,false,16)">vertical</div>
+<div class="respuesta" id="respuesta16"></div>
+</div>
+
+<!-- 17 -->
+<div class="pregunta">
+<h2>17. Cónica</h2>
+<p>y = x²</p>
+<div class="opcion" onclick="verificar(this,true,17)">Parábola</div>
+<div class="opcion" onclick="verificar(this,false,17)">Circunferencia</div>
+<div class="opcion" onclick="verificar(this,false,17)">Elipse</div>
+<div class="respuesta" id="respuesta17"></div>
+</div>
+
+<!-- 18 -->
+<div class="pregunta">
+<h2>18. Distancia</h2>
+<p>(-1,-1) y (1,1)</p>
+<div class="opcion" onclick="verificar(this,true,18)">2√2</div>
+<div class="opcion" onclick="verificar(this,false,18)">4</div>
+<div class="opcion" onclick="verificar(this,false,18)">3√2</div>
+<div class="respuesta" id="respuesta18"></div>
+</div>
+
+<!-- 19 -->
+<div class="pregunta">
+<h2>19. Traslación</h2>
+<p>(5,5) abajo 2</p>
+<div class="opcion" onclick="verificar(this,true,19)">(5,3)</div>
+<div class="opcion" onclick="verificar(this,false,19)">(7,5)</div>
+<div class="opcion" onclick="verificar(this,false,19)">(5,7)</div>
+<div class="respuesta" id="respuesta19"></div>
+</div>
+
+<!-- 20 -->
+<div class="pregunta">
+<h2>20. Cónica</h2>
+<p>x² - y² = 1</p>
+<div class="opcion" onclick="verificar(this,true,20)">Hipérbola</div>
+<div class="opcion" onclick="verificar(this,false,20)">Parábola</div>
+<div class="opcion" onclick="verificar(this,false,20)">Circunferencia</div>
+<div class="respuesta" id="respuesta20"></div>
+</div>
+
+</div>
+
+<script>
+
+function verificar(elemento, correcto, numero){
+
+    let opciones = elemento.parentElement.querySelectorAll(".opcion");
+
+    opciones.forEach(op => {
+        op.style.pointerEvents = "none";
+    });
+
+    let respuesta = document.getElementById("respuesta" + numero);
+
+    if(correcto){
+        elemento.classList.add("correcta");
+        respuesta.innerHTML = "✔ Correcto";
+    }else{
+        elemento.classList.add("incorrecta");
+        respuesta.innerHTML = "✘ Incorrecto";
+    }
+
+}
+
+</script>
+</body>
+</html>
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Botón Regresar</title> <style> /* BOTÓN */ .boton-regresar{ background:linear-gradient(135deg,#6c63ff,#58d5c9); color:white; padding:15px 25px; border:none; border-radius:15px; font-size:18px; font-weight:bold; cursor:pointer; box-shadow:0 6px 15px rgba(0,0,0,0.2); transition:0.3s; text-decoration:none; } .boton-regresar:hover{ transform:scale(1.05); background:linear-gradient(135deg,#ff8cc8,#7f7fff); } </style> </head> <body> <!-- BOTÓN REGRESAR --> <a href="inicio.html" class="boton-regresar"> ⬅ Regresar </a> </body> </html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo de Pendientes</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#f7f7ff,#eef3ff);
+      color:#333;
+      padding:20px;
+    }
+
+    header{
+      text-align:center;
+      padding:20px;
+    }
+
+    header h1{
+      font-size:48px;
+      color:#5b4bdb;
+    }
+
+    header p{
+      font-size:18px;
+      margin-top:10px;
+      color:#555;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      border:2px solid #e2e2ff;
+    }
+
+    h2{
+      color:#4b42c4;
+      margin-bottom:10px;
+    }
+
+    .formula{
+      background:#f1f1ff;
+      padding:15px;
+      border-radius:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      color:#3b36a3;
+      margin:15px 0;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    .ejemplo{
+      background:#fff7e6;
+      border-left:6px solid orange;
+      padding:15px;
+      border-radius:12px;
+      margin-top:10px;
+    }
+
+    img{
+      width:100%;
+      border-radius:15px;
+      margin-top:10px;
+    }
+
+    .boton{
+      display:flex;
+      justify-content:center;
+      margin-top:40px;
+    }
+
+    .boton a{
+      text-decoration:none;
+    }
+
+    .btn{
+      background:linear-gradient(135deg,#ffb347,#ffcc33);
+      border:none;
+      padding:15px 25px;
+      border-radius:15px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      color:#333;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:linear-gradient(135deg,#ffd86f,#ffb300);
+    }
+
+    footer{
+      text-align:center;
+      margin-top:40px;
+      color:#666;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📐 CÁLCULO DE PENDIENTES</h1>
+  <p>Entiende cómo se mide la inclinación de una recta en el plano cartesiano</p>
+</header>
+
+<div class="grid">
+
+  <!-- DEFINICIÓN -->
+  <div class="card">
+    <h2>📌 ¿Qué es la pendiente?</h2>
+    <p>
+      La pendiente es el grado de inclinación de una recta. Nos indica si sube, baja o es horizontal.
+    </p>
+
+    <div class="formula">
+      m = (y₂ - y₁) / (x₂ - x₁)
+    </div>
+
+    <ul>
+      <li>m > 0 → la recta sube ↗</li>
+      <li>m < 0 → la recta baja ↘</li>
+      <li>m = 0 → recta horizontal →</li>
+    </ul>
+  </div>
+
+  <!-- IMAGEN -->
+  <div class="card">
+    <h2>🧠 Representación Visual</h2>
+    <p>Así se ve una pendiente en el plano cartesiano:</p>
+
+    <img src="formula-de-la-pendiente-de-una-recta.png" alt="Pendiente de una recta">
+  </div>
+
+  <!-- EJEMPLO 1 -->
+  <div class="card">
+    <h2>🧮 Ejemplo 1</h2>
+    <p>Calcular la pendiente entre A(2,3) y B(6,11)</p>
+
+    <div class="ejemplo">
+      m = (11 - 3) / (6 - 2)<br><br>
+      m = 8 / 4<br><br>
+      m = 2
+    </div>
+  </div>
+
+  <!-- EJEMPLO 2 -->
+  <div class="card">
+    <h2>🧮 Ejemplo 2</h2>
+    <p>Calcular la pendiente entre A(1,5) y B(4,1)</p>
+
+    <div class="ejemplo">
+      m = (1 - 5) / (4 - 1)<br><br>
+      m = -4 / 3<br><br>
+      m = -1.33
+    </div>
+  </div>
+
+  <!-- APLICACIÓN -->
+  <div class="card">
+    <h2>📍 ¿Para qué sirve?</h2>
+    <ul>
+      <li>Arquitectura y construcción</li>
+      <li>Gráficas en matemáticas</li>
+      <li>Física (movimiento y velocidad)</li>
+      <li>Diseño y videojuegos</li>
+    </ul>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_function_graph.svg" alt="Gráfica de recta">
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="card">
+    <h2>📊 Resumen</h2>
+    <p>
+      La pendiente nos dice qué tan inclinada está una recta y es fundamental para entender el comportamiento de funciones lineales.
+    </p>
+
+    <div class="formula">
+      m = Δy / Δx
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTÓN REGRESO -->
+<div class="boton">
+  <a href="inicio.html">
+    <button class="btn">⬅ Volver al inicio</button>
+  </a>
+</div>
+
+<footer>
+  Universidad Politécnica Salesiana ✨ | Matemática Básica
+</footer>
+
+</body>
+</html>

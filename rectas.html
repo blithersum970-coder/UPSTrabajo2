@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rectas Paralelas y Perpendiculares</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#f7f8ff,#eef3ff);
+      color:#333;
+      padding:20px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    header h1{
+      font-size:48px;
+      color:#5b4bdb;
+      margin-bottom:10px;
+    }
+
+    header p{
+      font-size:20px;
+      color:#555;
+    }
+
+    .contenedor{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      border:2px solid #dcdcff;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2{
+      color:#4b42c4;
+      margin-bottom:15px;
+    }
+
+    .formula{
+      background:#f1f1ff;
+      padding:15px;
+      border-radius:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      color:#3b36a3;
+      margin:15px 0;
+    }
+
+    .ejemplo{
+      background:#fff7e0;
+      border-left:6px solid orange;
+      padding:15px;
+      border-radius:12px;
+      margin-top:15px;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    img{
+      width:100%;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+    .boton{
+      display:flex;
+      justify-content:center;
+      margin-top:40px;
+    }
+
+    .btn{
+      background:linear-gradient(135deg,#ffb347,#ffcc33);
+      color:#333;
+      border:none;
+      padding:15px 25px;
+      border-radius:18px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:linear-gradient(135deg,#ffd86f,#ffb300);
+    }
+
+    footer{
+      text-align:center;
+      margin-top:40px;
+      color:#666;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <h1>📐 RECTAS PARALELAS Y PERPENDICULARES</h1>
+
+  <p>
+    Aprende cómo identificar y analizar rectas en el plano cartesiano
+  </p>
+
+</header>
+
+<div class="contenedor">
+
+  <!-- PARALELAS -->
+  <div class="card">
+
+    <h2>📏 Rectas Paralelas</h2>
+
+    <p>
+      Son rectas que nunca se cruzan porque tienen la misma inclinación.
+    </p>
+
+    <div class="formula">
+      m₁ = m₂
+    </div>
+
+    <p>
+      Esto significa que ambas rectas poseen la misma pendiente.
+    </p>
+
+    <ul>
+      <li>Tienen la misma dirección</li>
+      <li>No se intersectan</li>
+      <li>La distancia entre ellas es constante</li>
+    </ul>
+
+  </div>
+
+  <!-- IMAGEN PARALELAS -->
+  <div class="card">
+
+    <h2>🧠 Ejemplo Visual</h2>
+
+    <p>
+      Las rectas paralelas avanzan juntas sin tocarse.
+    </p>
+
+    <img src="paralelas.png"
+    alt="Rectas Paralelas">
+
+  </div>
+
+  <!-- PERPENDICULARES -->
+  <div class="card">
+
+    <h2>📍 Rectas Perpendiculares</h2>
+
+    <p>
+      Son rectas que se cruzan formando un ángulo de 90°.
+    </p>
+
+    <div class="formula">
+      m₁ · m₂ = -1
+    </div>
+
+    <p>
+      Las pendientes son recíprocas negativas.
+    </p>
+
+    <ul>
+      <li>Se cruzan en ángulo recto</li>
+      <li>Forman 90 grados</li>
+      <li>Tienen inclinaciones opuestas</li>
+    </ul>
+
+  </div>
+
+  <!-- IMAGEN PERPENDICULARES -->
+  <div class="card">
+
+    <h2>📐 Representación Visual</h2>
+
+    <p>
+      Las rectas perpendiculares forman una cruz perfecta.
+    </p>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Perpendicular_lines.svg"
+    alt="Rectas Perpendiculares">
+
+  </div>
+
+  <!-- EJEMPLO PARALELAS -->
+  <div class="card">
+
+    <h2>🧮 Ejemplo de Paralelas</h2>
+
+    <p>
+      Verificar si las siguientes rectas son paralelas:
+    </p>
+
+    <div class="formula">
+      y = 2x + 3
+      <br><br>
+      y = 2x - 5
+    </div>
+
+    <div class="ejemplo">
+
+      m₁ = 2
+      <br><br>
+
+      m₂ = 2
+      <br><br>
+
+      Como las pendientes son iguales:
+      <br><br>
+
+      ✔ Las rectas son paralelas
+
+    </div>
+
+  </div>
+
+  <!-- EJEMPLO PERPENDICULARES -->
+  <div class="card">
+
+    <h2>🧮 Ejemplo de Perpendiculares</h2>
+
+    <p>
+      Verificar si las siguientes rectas son perpendiculares:
+    </p>
+
+    <div class="formula">
+      y = 2x + 1
+      <br><br>
+      y = -1/2x + 4
+    </div>
+
+    <div class="ejemplo">
+
+      m₁ = 2
+      <br><br>
+
+      m₂ = -1/2
+      <br><br>
+
+      2 × (-1/2) = -1
+      <br><br>
+
+      ✔ Las rectas son perpendiculares
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOTÓN -->
+<div class="boton">
+
+  <a href="inicio.html">
+    <button class="btn">
+      ⬅ Volver al Inicio
+    </button>
+  </a>
+
+</div>
+
+<footer>
+
+  Universidad Politécnica Salesiana ✨
+
+</footer>
+
+</body>
+</html>

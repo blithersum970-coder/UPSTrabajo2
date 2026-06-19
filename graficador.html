@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graficador Matemático</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#f7f8ff,#eef3ff);
+      color:#333;
+      padding:20px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    header h1{
+      font-size:50px;
+      color:#5b4bdb;
+    }
+
+    header p{
+      font-size:18px;
+      margin-top:10px;
+      color:#555;
+    }
+
+    .contenedor{
+      display:grid;
+      grid-template-columns:350px 1fr;
+      gap:20px;
+    }
+
+    .panel{
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      border:2px solid #dcdcff;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .panel h2{
+      color:#4b42c4;
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-top:15px;
+      margin-bottom:5px;
+      font-weight:bold;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:2px solid #cfcfff;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      margin-top:20px;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:linear-gradient(135deg,#58d5c9,#7f7fff);
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.03);
+      background:linear-gradient(135deg,#ff8cc8,#8c7bff);
+    }
+
+    canvas{
+      background:white;
+      border-radius:20px;
+      border:3px solid #dcdcff;
+      width:100%;
+      height:700px;
+    }
+
+    .formula{
+      margin-top:20px;
+      background:#f1f1ff;
+      padding:15px;
+      border-radius:15px;
+      text-align:center;
+      font-size:20px;
+      font-weight:bold;
+      color:#4b42c4;
+    }
+
+    .boton-regresar{
+      display:flex;
+      justify-content:center;
+      margin-top:40px;
+    }
+
+    .btn{
+      background:linear-gradient(135deg,#ffb347,#ffcc33);
+      border:none;
+      padding:15px 25px;
+      border-radius:18px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      color:#333;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    @media(max-width:900px){
+
+      .contenedor{
+        grid-template-columns:1fr;
+      }
+
+      canvas{
+        height:500px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <h1>🧮 GRAFICADOR MATEMÁTICO</h1>
+
+  <p>
+    Grafica rectas usando distintas fórmulas y valores
+  </p>
+
+</header>
+
+<div class="contenedor">
+
+  <!-- PANEL -->
+  <div class="panel">
+
+    <h2>⚙ Configuración</h2>
+
+    <label>Tipo de Fórmula</label>
+
+    <select id="tipo">
+      <option value="pendiente">Pendiente - Intersección</option>
+      <option value="puntos">Dos Puntos</option>
+      <option value="general">Forma General</option>
+    </select>
+
+    <!-- PENDIENTE -->
+    <div id="pendienteBox">
+
+      <label>Pendiente (m)</label>
+      <input type="number" id="m" value="1" step="0.1">
+
+      <label>Intersección (b)</label>
+      <input type="number" id="b" value="0" step="0.1">
+
+    </div>
+
+    <!-- DOS PUNTOS -->
+    <div id="puntosBox" style="display:none;">
+
+      <label>Punto 1 (x1,y1)</label>
+      <input type="text" id="p1" value="-3,2">
+
+      <label>Punto 2 (x2,y2)</label>
+      <input type="text" id="p2" value="4,5">
+
+    </div>
+
+    <!-- GENERAL -->
+    <div id="generalBox" style="display:none;">
+
+      <label>A</label>
+      <input type="number" id="a" value="1">
+
+      <label>B</label>
+      <input type="number" id="bb" value="1">
+
+      <label>C</label>
+      <input type="number" id="c" value="-2">
+
+    </div>
+
+    <button onclick="graficar()">
+      📈 Graficar
+    </button>
+
+    <div class="formula" id="formulaTexto">
+      y = x
+    </div>
+
+  </div>
+
+  <!-- PLANO -->
+  <canvas id="canvas" width="900" height="700"></canvas>
+
+</div>
+
+<div class="boton-regresar">
+
+  <a href="inicio.html">
+    <button class="btn">
+      ⬅ Volver al Inicio
+    </button>
+  </a>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const tipo = document.getElementById("tipo");
+
+const pendienteBox = document.getElementById("pendienteBox");
+const puntosBox = document.getElementById("puntosBox");
+const generalBox = document.getElementById("generalBox");
+
+tipo.addEventListener("change",()=>{
+
+  pendienteBox.style.display="none";
+  puntosBox.style.display="none";
+  generalBox.style.display="none";
+
+  if(tipo.value==="pendiente"){
+    pendienteBox.style.display="block";
+  }
+
+  if(tipo.value==="puntos"){
+    puntosBox.style.display="block";
+  }
+
+  if(tipo.value==="general"){
+    generalBox.style.display="block";
+  }
+
+});
+
+function dibujarPlano(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const escala = 25;
+
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.strokeStyle="#ececff";
+  ctx.lineWidth=1;
+
+  for(let x=0;x<canvas.width;x+=escala){
+
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,canvas.height);
+    ctx.stroke();
+
+  }
+
+  for(let y=0;y<canvas.height;y+=escala){
+
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(canvas.width,y);
+    ctx.stroke();
+
+  }
+
+  const cx=canvas.width/2;
+  const cy=canvas.height/2;
+
+  ctx.strokeStyle="#2d5bff";
+  ctx.lineWidth=3;
+
+  ctx.beginPath();
+  ctx.moveTo(0,cy);
+  ctx.lineTo(canvas.width,cy);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx,0);
+  ctx.lineTo(cx,canvas.height);
+  ctx.stroke();
+
+  ctx.fillStyle="#444";
+  ctx.font="14px Arial";
+
+  for(let i=-15;i<=15;i++){
+
+    if(i!==0){
+
+      ctx.fillText(i,cx+i*escala-5,cy+18);
+      ctx.fillText(-i,cx+8,cy+i*escala+5);
+
+    }
+
+  }
+
+}
+
+function dibujarRecta(m,b){
+
+  const escala=25;
+
+  const cx=canvas.width/2;
+  const cy=canvas.height/2;
+
+  ctx.beginPath();
+  ctx.strokeStyle="#ff4d88";
+  ctx.lineWidth=4;
+
+  for(let px=0;px<canvas.width;px++){
+
+    const x=(px-cx)/escala;
+    const y=m*x+b;
+
+    const py=cy-y*escala;
+
+    if(px===0){
+      ctx.moveTo(px,py);
+    }else{
+      ctx.lineTo(px,py);
+    }
+
+  }
+
+  ctx.stroke();
+
+}
+
+function graficar(){
+
+  dibujarPlano();
+
+  if(tipo.value==="pendiente"){
+
+    const m=parseFloat(document.getElementById("m").value);
+    const b=parseFloat(document.getElementById("b").value);
+
+    dibujarRecta(m,b);
+
+    document.getElementById("formulaTexto").innerHTML=
+    `y = ${m}x + ${b}`;
+
+  }
+
+  if(tipo.value==="puntos"){
+
+    const p1=document.getElementById("p1").value.split(",").map(Number);
+    const p2=document.getElementById("p2").value.split(",").map(Number);
+
+    const x1=p1[0];
+    const y1=p1[1];
+
+    const x2=p2[0];
+    const y2=p2[1];
+
+    const m=(y2-y1)/(x2-x1);
+    const b=y1-(m*x1);
+
+    dibujarRecta(m,b);
+
+    document.getElementById("formulaTexto").innerHTML=
+    `y = ${m.toFixed(2)}x + ${b.toFixed(2)}`;
+
+  }
+
+  if(tipo.value==="general"){
+
+    const A=parseFloat(document.getElementById("a").value);
+    const B=parseFloat(document.getElementById("bb").value);
+    const C=parseFloat(document.getElementById("c").value);
+
+    const m=-A/B;
+    const b=-C/B;
+
+    dibujarRecta(m,b);
+
+    document.getElementById("formulaTexto").innerHTML=
+    `${A}x + ${B}y + ${C} = 0`;
+
+  }
+
+}
+
+graficar();
+
+</script>
+
+</body>
+</html>

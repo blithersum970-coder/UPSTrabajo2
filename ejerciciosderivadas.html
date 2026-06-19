@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de Derivadas</title>
+
+<style>
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:15px;
+    color:#60a5fa;
+}
+
+.subtitulo{
+    text-align:center;
+    margin-bottom:40px;
+    color:#cbd5e1;
+}
+
+.quiz-container{
+    max-width:950px;
+    margin:auto;
+}
+
+.pregunta{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+
+.pregunta h2{
+    color:#38bdf8;
+}
+
+.opcion{
+    background:#334155;
+    padding:15px;
+    margin-top:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.opcion:hover{
+    background:#475569;
+}
+
+.correcta{
+    background:#16a34a !important;
+}
+
+.incorrecta{
+    background:#dc2626 !important;
+}
+
+.respuesta{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.boton-regresar{
+    display:inline-block;
+    margin-top:20px;
+    background:linear-gradient(135deg,#6c63ff,#58d5c9);
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-weight:bold;
+}
+
+.boton-regresar:hover{
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Ejercicios de Derivadas</h1>
+<p class="subtitulo">
+Practica las reglas básicas de derivación y fortalece tus conocimientos.
+</p>
+
+<div class="quiz-container">
+
+<div class="pregunta">
+<h2>1. ¿Cuál es la derivada de x²?</h2>
+<div class="opcion" onclick="verificar(this,false,1)">x</div>
+<div class="opcion" onclick="verificar(this,true,1)">2x</div>
+<div class="opcion" onclick="verificar(this,false,1)">2</div>
+<div class="respuesta" id="respuesta1"></div>
+</div>
+
+<div class="pregunta">
+<h2>2. ¿Cuál es la derivada de x³?</h2>
+<div class="opcion" onclick="verificar(this,true,2)">3x²</div>
+<div class="opcion" onclick="verificar(this,false,2)">3x</div>
+<div class="opcion" onclick="verificar(this,false,2)">x²</div>
+<div class="respuesta" id="respuesta2"></div>
+</div>
+
+<div class="pregunta">
+<h2>3. Derivada de 8</h2>
+<div class="opcion" onclick="verificar(this,false,3)">8</div>
+<div class="opcion" onclick="verificar(this,true,3)">0</div>
+<div class="opcion" onclick="verificar(this,false,3)">1</div>
+<div class="respuesta" id="respuesta3"></div>
+</div>
+
+<div class="pregunta">
+<h2>4. Derivada de 5x</h2>
+<div class="opcion" onclick="verificar(this,true,4)">5</div>
+<div class="opcion" onclick="verificar(this,false,4)">x</div>
+<div class="opcion" onclick="verificar(this,false,4)">0</div>
+<div class="respuesta" id="respuesta4"></div>
+</div>
+
+<div class="pregunta">
+<h2>5. Derivada de x⁴</h2>
+<div class="opcion" onclick="verificar(this,true,5)">4x³</div>
+<div class="opcion" onclick="verificar(this,false,5)">x³</div>
+<div class="opcion" onclick="verificar(this,false,5)">4x</div>
+<div class="respuesta" id="respuesta5"></div>
+</div>
+
+<div class="pregunta">
+<h2>6. Derivada de 3x²</h2>
+<div class="opcion" onclick="verificar(this,true,6)">6x</div>
+<div class="opcion" onclick="verificar(this,false,6)">3x</div>
+<div class="opcion" onclick="verificar(this,false,6)">6</div>
+<div class="respuesta" id="respuesta6"></div>
+</div>
+
+<div class="pregunta">
+<h2>7. Derivada de x⁵</h2>
+<div class="opcion" onclick="verificar(this,true,7)">5x⁴</div>
+<div class="opcion" onclick="verificar(this,false,7)">4x⁵</div>
+<div class="opcion" onclick="verificar(this,false,7)">5x</div>
+<div class="respuesta" id="respuesta7"></div>
+</div>
+
+<div class="pregunta">
+<h2>8. Derivada de 7x³</h2>
+<div class="opcion" onclick="verificar(this,true,8)">21x²</div>
+<div class="opcion" onclick="verificar(this,false,8)">14x²</div>
+<div class="opcion" onclick="verificar(this,false,8)">21x</div>
+<div class="respuesta" id="respuesta8"></div>
+</div>
+
+<div class="pregunta">
+<h2>9. Derivada de x</h2>
+<div class="opcion" onclick="verificar(this,true,9)">1</div>
+<div class="opcion" onclick="verificar(this,false,9)">0</div>
+<div class="opcion" onclick="verificar(this,false,9)">x</div>
+<div class="respuesta" id="respuesta9"></div>
+</div>
+
+<div class="pregunta">
+<h2>10. Derivada de 2x² + 3</h2>
+<div class="opcion" onclick="verificar(this,true,10)">4x</div>
+<div class="opcion" onclick="verificar(this,false,10)">2x</div>
+<div class="opcion" onclick="verificar(this,false,10)">4</div>
+<div class="respuesta" id="respuesta10"></div>
+</div>
+
+<div class="pregunta">
+<h2>11. Derivada de x⁶</h2>
+<div class="opcion" onclick="verificar(this,true,11)">6x⁵</div>
+<div class="opcion" onclick="verificar(this,false,11)">5x⁶</div>
+<div class="opcion" onclick="verificar(this,false,11)">6x</div>
+<div class="respuesta" id="respuesta11"></div>
+</div>
+
+<div class="pregunta">
+<h2>12. Derivada de 4x⁴</h2>
+<div class="opcion" onclick="verificar(this,true,12)">16x³</div>
+<div class="opcion" onclick="verificar(this,false,12)">12x³</div>
+<div class="opcion" onclick="verificar(this,false,12)">16x</div>
+<div class="respuesta" id="respuesta12"></div>
+</div>
+
+<div class="pregunta">
+<h2>13. Derivada de 9</h2>
+<div class="opcion" onclick="verificar(this,false,13)">9</div>
+<div class="opcion" onclick="verificar(this,true,13)">0</div>
+<div class="opcion" onclick="verificar(this,false,13)">1</div>
+<div class="respuesta" id="respuesta13"></div>
+</div>
+
+<div class="pregunta">
+<h2>14. Derivada de 8x²</h2>
+<div class="opcion" onclick="verificar(this,true,14)">16x</div>
+<div class="opcion" onclick="verificar(this,false,14)">8x</div>
+<div class="opcion" onclick="verificar(this,false,14)">16</div>
+<div class="respuesta" id="respuesta14"></div>
+</div>
+
+<div class="pregunta">
+<h2>15. Derivada de x⁷</h2>
+<div class="opcion" onclick="verificar(this,true,15)">7x⁶</div>
+<div class="opcion" onclick="verificar(this,false,15)">6x⁷</div>
+<div class="opcion" onclick="verificar(this,false,15)">7x</div>
+<div class="respuesta" id="respuesta15"></div>
+</div>
+
+<div class="pregunta">
+<h2>16. Derivada de 10x³</h2>
+<div class="opcion" onclick="verificar(this,true,16)">30x²</div>
+<div class="opcion" onclick="verificar(this,false,16)">20x²</div>
+<div class="opcion" onclick="verificar(this,false,16)">30x</div>
+<div class="respuesta" id="respuesta16"></div>
+</div>
+
+<div class="pregunta">
+<h2>17. Derivada de x⁸</h2>
+<div class="opcion" onclick="verificar(this,true,17)">8x⁷</div>
+<div class="opcion" onclick="verificar(this,false,17)">7x⁸</div>
+<div class="opcion" onclick="verificar(this,false,17)">8x</div>
+<div class="respuesta" id="respuesta17"></div>
+</div>
+
+<div class="pregunta">
+<h2>18. Derivada de 6x² + 4</h2>
+<div class="opcion" onclick="verificar(this,true,18)">12x</div>
+<div class="opcion" onclick="verificar(this,false,18)">6x</div>
+<div class="opcion" onclick="verificar(this,false,18)">12</div>
+<div class="respuesta" id="respuesta18"></div>
+</div>
+
+<div class="pregunta">
+<h2>19. Derivada de x⁹</h2>
+<div class="opcion" onclick="verificar(this,true,19)">9x⁸</div>
+<div class="opcion" onclick="verificar(this,false,19)">8x⁹</div>
+<div class="opcion" onclick="verificar(this,false,19)">9x</div>
+<div class="respuesta" id="respuesta19"></div>
+</div>
+
+<div class="pregunta">
+<h2>20. Derivada de 12x²</h2>
+<div class="opcion" onclick="verificar(this,true,20)">24x</div>
+<div class="opcion" onclick="verificar(this,false,20)">12x</div>
+<div class="opcion" onclick="verificar(this,false,20)">24</div>
+<div class="respuesta" id="respuesta20"></div>
+</div>
+
+<a href="derivadas.html" class="boton-regresar">⬅ Regresar</a>
+
+</div>
+
+<script>
+
+function verificar(elemento, correcto, numero){
+
+let opciones = elemento.parentElement.querySelectorAll(".opcion");
+
+opciones.forEach(op=>{
+op.style.pointerEvents="none";
+});
+
+let respuesta = document.getElementById("respuesta"+numero);
+
+if(correcto){
+    elemento.classList.add("correcta");
+    respuesta.innerHTML="✔ Correcto";
+}else{
+    elemento.classList.add("incorrecta");
+    respuesta.innerHTML="✘ Incorrecto";
+}
+
+}
+
+</script>
+
+</body>
+</html>

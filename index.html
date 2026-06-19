@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciencias Exactas - Universidad Politécnica Salesiana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .logo-universidad{
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: transparent;
+}
+
+.logo-universidad img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    display: block;
+}
+        body {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* BARRA SUPERIOR */
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-universidad {
+            background: linear-gradient(135deg, #6c63ff, #4f46e5);
+            color: white;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            max-height: 50px;
+        }
+
+        .logo-universidad img {
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .titulo-institucion h1 {
+            font-size: 20px;
+            color: #ffffff;
+        }
+
+        .titulo-institucion p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* PANEL DE BIENVENIDA (HERO) */
+        .hero {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            color: #6c63ff;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* CONTENEDOR DE ASIGNATURAS */
+        .seccion-temas {
+            width: 95%;
+            max-width: 1300px;
+            margin: 50px auto;
+            flex: 1;
+        }
+
+        .seccion-temas h3 {
+            text-align: center;
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .seccion-temas h3::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #6c63ff;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-temas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* NUEVAS CAJAS TOTALMENTE CLICABLES CORREGIDAS */
+        .tarjeta-tema-link {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Obliga a la imagen a respetar las esquinas circulares de la caja */
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .tarjeta-tema-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.15);
+            border-color: #c7c5ff;
+        }
+
+        /* CONTENEDOR DE LA IMAGEN DENTRO DE LA CAJA */
+        .imagen-caja {
+            width: 100%;
+            height: 200px; /* Altura regulada para la simetría visual */
+            overflow: hidden;
+            background-color: #e2e8f0;
+        }
+
+        .imagen-caja img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta la imagen sin deformarla */
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta-tema-link:hover .imagen-caja img {
+            transform: scale(1.03); /* Efecto sutil de zoom al posar el cursor */
+        }
+
+        /* TEXTO E INFORMACIÓN INFERIOR */
+        .info-tema {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .info-tema h4 {
+            font-size: 22px;
+            color: #4f46e5;
+            margin-bottom: 12px;
+        }
+
+        .info-tema p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* BOTÓN DE ACCIÓN SIMULADO EN LA BASE */
+        .boton-simulado {
+            display: block;
+            text-align: center;
+            background: #6c63ff;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background 0.2s;
+            margin-top: auto;
+        }
+
+        .tarjeta-tema-link:hover .boton-simulado {
+            background: #4f46e5;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .logo-contenedor {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .hero h2 { font-size: 28px; }
+            .hero p { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="logo-contenedor">
+        
+
+        <div class="titulo-institucion">
+            <h1>Universidad Politécnica Salesiana</h1>
+            <p>Área de Ciencias Exactas y Naturales</p>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero">
+        <h2>Portal de Ciencias Exactas</h2>
+        <p>Bienvenido al entorno interactivo de aprendizaje. Aquí encontrarás herramientas conceptuales, laboratorios de simulación gráfica y ejercicios resueltos paso a paso para fortalecer tus habilidades analíticas.</p>
+    </header>
+
+    <main class="seccion-temas" id="modulos">
+        <h3>Módulos de Estudio Disponibles</h3>
+        
+        <div class="grid-temas">
+            
+            <a href="limites.html" class="tarjeta-tema-link">
+                <div class="imagen-caja">
+                    <img src="límites-ejercicios-resueltos-web.jpg" alt="Límites Matemáticos" onerror="this.src='https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="info-tema">
+                    <h4>Cálculo: Límites Matemáticos</h4>
+                    <p>Estudia de manera interactiva el comportamiento analítico y geométrico de las funciones. Incluye simulador de curvas, tablas numéricas y resolución paso a paso de indeterminaciones.</p>
+                    <div class="boton-simulado">Ingresar al Módulo</div>
+                </div>
+            </a>
+
+            <a href="inicio.html" class="tarjeta-tema-link">
+                <div class="imagen-caja">
+                    <img src="Sistemadecoordenadas.jpg" alt="Sistema">
+                </div>
+                <div class="info-tema">
+                    <h4>Sistema de Coordenadas</h4>
+                    <p>Explora los sistemas de ecuaciones lineales, operaciones entre matrices, cálculo de determinantes y sus aplicaciones prácticas dentro del álgebra matricial.</p>
+                    <div class="boton-simulado">Ingresar al Módulo</div>
+                </div>
+            </a>
+
+            <a href="derivadas.html" class="tarjeta-tema-link">
+                <div class="imagen-caja">
+                    <img src="Derivadaslogo.png" alt="derivadas">
+                </div>
+                <div class="info-tema">
+                    <h4>Derivadas</h4>
+                    <p>Las derivadas son una herramienta fundamental del cálculo que permiten medir cómo cambia una función respecto a una variable. Se utilizan para analizar velocidades, tasas de cambio y optimizar procesos en áreas como la física, la ingeniería y la economía.</p>
+                    <div class="boton-simulado">Ingresar al Módulo</div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        Universidad Politécnica Salesiana ✨ &copy; 2026 - Plataforma de Autoaprendizaje
+    </footer>
+
+</body>
+</html>

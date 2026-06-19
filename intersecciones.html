@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intersecciones de Rectas</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#f8f9ff,#eef2ff);
+      color:#333;
+      padding:20px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    header h1{
+      font-size:50px;
+      color:#5b4bdb;
+      margin-bottom:10px;
+    }
+
+    header p{
+      font-size:20px;
+      color:#555;
+    }
+
+    .contenedor{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      border:2px solid #dcdcff;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2{
+      color:#4b42c4;
+      margin-bottom:15px;
+    }
+
+    .formula{
+      background:#f1f1ff;
+      padding:15px;
+      border-radius:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      color:#3b36a3;
+      margin:15px 0;
+    }
+
+    .ejemplo{
+      background:#fff6dc;
+      border-left:6px solid orange;
+      padding:15px;
+      border-radius:12px;
+      margin-top:15px;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    img{
+      width:100%;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+    .boton{
+      display:flex;
+      justify-content:center;
+      margin-top:40px;
+    }
+
+    .btn{
+      background:linear-gradient(135deg,#ffb347,#ffcc33);
+      color:#333;
+      border:none;
+      padding:15px 25px;
+      border-radius:18px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:linear-gradient(135deg,#ffd86f,#ffb300);
+    }
+
+    footer{
+      text-align:center;
+      margin-top:40px;
+      color:#666;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <h1>✨ INTERSECCIONES DE RECTAS</h1>
+
+  <p>
+    Aprende cómo encontrar el punto donde dos rectas se cruzan
+  </p>
+
+</header>
+
+<div class="contenedor">
+
+  <!-- DEFINICIÓN -->
+  <div class="card">
+
+    <h2>📌 ¿Qué es una intersección?</h2>
+
+    <p>
+      Una intersección es el punto donde dos rectas se cruzan
+      en el plano cartesiano.
+    </p>
+
+    <div class="formula">
+      Punto de intersección = (x,y)
+    </div>
+
+    <p>
+      Para encontrarlo se deben resolver ambas ecuaciones al mismo tiempo.
+    </p>
+
+  </div>
+
+  <!-- IMAGEN -->
+  <div class="card">
+
+    <h2>🧠 Representación Visual</h2>
+
+    <p>
+      Dos rectas pueden cruzarse en un único punto.
+    </p>
+
+    <img src="ejemplo-de-intersecciones-con-los-ejes-x-e-y.jpg"
+    alt="Intersección de rectas">
+
+  </div>
+
+  <!-- MÉTODO -->
+  <div class="card">
+
+    <h2>📐 Método de Sustitución</h2>
+
+    <p>
+      Consiste en despejar una variable y reemplazarla en la otra ecuación.
+    </p>
+
+    <div class="formula">
+      y = 2x + 1
+      <br><br>
+      y = -x + 7
+    </div>
+
+  </div>
+
+  <!-- EJEMPLO -->
+  <div class="card">
+
+    <h2>🧮 Ejemplo Resuelto</h2>
+
+    <p>
+      Encontrar la intersección entre:
+    </p>
+
+    <div class="formula">
+      y = 2x + 1
+      <br><br>
+      y = -x + 7
+    </div>
+
+    <div class="ejemplo">
+
+      2x + 1 = -x + 7
+      <br><br>
+
+      3x = 6
+      <br><br>
+
+      x = 2
+      <br><br>
+
+      y = 5
+      <br><br>
+
+      Intersección = (2,5)
+
+    </div>
+
+  </div>
+
+  <!-- TIPOS -->
+  <div class="card">
+
+    <h2>📊 Tipos de Intersecciones</h2>
+
+    <ul>
+      <li>✔ Una intersección → rectas secantes</li>
+      <li>✔ Ninguna intersección → rectas paralelas</li>
+      <li>✔ Infinitas intersecciones → misma recta</li>
+    </ul>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Parallel_and_perpendicular_lines.svg"
+    alt="Tipos de rectas">
+
+  </div>
+
+  <!-- APLICACIONES -->
+  <div class="card">
+
+    <h2>🌍 Aplicaciones</h2>
+
+    <ul>
+      <li>Diseño gráfico y multimedia</li>
+      <li>Arquitectura</li>
+      <li>Videojuegos</li>
+      <li>Mapas y coordenadas</li>
+      <li>Programación gráfica</li>
+    </ul>
+
+    <div class="formula">
+      Las intersecciones ayudan a localizar puntos exactos
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOTÓN -->
+<div class="boton">
+
+  <a href="inicio.html">
+    <button class="btn">
+      ⬅ Volver al Inicio
+    </button>
+  </a>
+
+</div>
+
+<footer>
+
+  Universidad Politécnica Salesiana ✨
+
+</footer>
+
+</body>
+</html>

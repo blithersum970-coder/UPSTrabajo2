@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué es un Límite?</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f9ff;
+    padding:20px;
+    color:#333;
+}
+
+.contenedor-boton {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .boton-regresar {
+            display: inline-block;
+            background: linear-gradient(135deg, #6c63ff, #4f46e5);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: .3s;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .boton-regresar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.5);
+        }
+
+.infografia{
+    max-width:1400px;
+    margin:auto;
+    background:white;
+    border:5px solid #4da6ff;
+    border-radius:20px;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    text-align:center;
+    background:#ffe9a8;
+    padding:12px;
+    border-radius:15px;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    border:3px solid #d7d7ff;
+}
+
+.titulo{
+    text-align:center;
+    color:white;
+    padding:10px;
+    border-radius:12px;
+    font-size:24px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.azul{background:#4da6ff;}
+.verde{background:#4caf50;}
+.morado{background:#9c27b0;}
+.rosa{background:#ff6fb5;}
+.naranja{background:#ff9800;}
+
+.formula{
+    text-align:center;
+    font-size:38px;
+    font-weight:bold;
+    background:#f4f4ff;
+    padding:15px;
+    border-radius:12px;
+    margin:15px 0;
+}
+
+p{
+    line-height:1.6;
+}
+
+ul{
+    padding-left:20px;
+}
+
+.ejemplo{
+    background:#f8fff3;
+    border-left:6px solid #4caf50;
+    padding:15px;
+    border-radius:10px;
+}
+
+.tabla{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+.tabla th,
+.tabla td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+
+.tipo{
+    background:#f8f8ff;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.frase{
+    margin-top:25px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#444;
+    background:#fff4c2;
+    padding:20px;
+    border-radius:15px;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:red;
+}
+.menu-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:#6c63ff;
+  color:white;
+  width:55px;
+  height:55px;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  cursor:pointer;
+  z-index:1000;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.menu-btn:hover{
+  transform:scale(1.08);
+  background:#574bdb;
+}
+
+.menu-hamburguesa{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:250px;
+  height:100%;
+  background:white;
+  padding-top:100px;
+  transition:0.4s;
+  z-index:999;
+  box-shadow:5px 0 15px rgba(0,0,0,0.15);
+}
+
+.menu-hamburguesa.activo{
+  left:0;
+}
+
+.menu-hamburguesa a{
+  display:block;
+  padding:18px 25px;
+  text-decoration:none;
+  color:#333;
+  font-size:20px;
+  font-weight:bold;
+  border-bottom:1px solid #eee;
+  transition:0.3s;
+}
+
+.menu-hamburguesa a:hover{
+  background:#f1f1ff;
+  color:#6c63ff;
+  padding-left:35px;
+}
+
+/* ================= CONTENIDO ================= */
+
+h1{
+  text-align:center;
+  color:#5b4bdb;
+  font-size:50px;
+  margin-top:80px;
+}
+
+.subtitulo{
+  text-align:center;
+  font-size:20px;
+  margin-bottom:30px;
+}
+
+.contenedor{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  border:3px solid #d7d7ff;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+  background:#6c63ff;
+  color:white;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.formula{
+  background:#f1f1ff;
+  padding:10px;
+  border-radius:10px;
+  font-size:22px;
+  text-align:center;
+  margin:15px 0;
+  font-weight:bold;
+  color:#4b42c4;
+}
+
+img{
+      width:100%;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- BOTÓN MENU -->
+<div class="menu-btn" onclick="toggleMenu()">
+  ☰
+</div>
+
+<!-- MENÚ -->
+<nav id="menuHamburguesa" class="menu-hamburguesa">
+
+  <a href="index.html">Inicio</a>
+  <a href="limites.html">LÍMITES</a>
+  <a href="ejercicioslimites.html">EJERCICIOS</a>
+  <a href="limitesfinal.html">¿Qué son?</a>
+</nav>
+
+<script>
+
+function toggleMenu(){
+  const menu = document.getElementById("menuHamburguesa");
+  menu.classList.toggle("activo");
+}
+
+</script>
+    </style>
+</head>
+<body>
+</style>
+</head>
+<body>
+
+<div class="infografia">
+
+<h1>¿QUÉ ES UN LÍMITE?</h1>
+
+<div class="subtitulo">
+El límite estudia a qué valor se acerca una función cuando x se aproxima a un número.
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="titulo azul">DEFINICIÓN</div>
+
+<p>
+El límite de f(x) cuando x tiende a a es L si los valores de f(x)
+se acercan a L cuando x se aproxima a a.
+</p>
+
+<div class="formula">
+lim f(x) = L
+</div>
+
+<p>
+No es necesario que la función tome exactamente ese valor.
+</p>
+</div>
+
+<div class="card">
+<div class="titulo verde">EJEMPLO FÁCIL</div>
+
+<p>Función:</p>
+
+<div class="formula">
+y = x + 2
+</div>
+
+<p>Si x se acerca a 3:</p>
+
+<table class="tabla">
+<tr>
+<th>x</th>
+<th>y=x+2</th>
+</tr>
+
+<tr>
+<td>2.9</td>
+<td>4.9</td>
+</tr>
+
+<tr>
+<td>2.99</td>
+<td>4.99</td>
+</tr>
+
+<tr>
+<td>2.999</td>
+<td>4.999</td>
+</tr>
+</table>
+
+<div class="formula">
+lim (x+2) = 5
+</div>
+
+</div>
+
+<div class="card">
+<div class="titulo morado">LÍMITE VS VALOR DE LA FUNCIÓN</div>
+
+<p><strong>Caso 1:</strong> Son iguales</p>
+
+<div class="ejemplo">
+f(2)=5<br>
+lim f(x)=5
+</div>
+
+<br>
+
+<p><strong>Caso 2:</strong> Son diferentes</p>
+
+<div class="ejemplo">
+lim f(x)=5<br>
+f(2)=10
+</div>
+
+</div>
+
+<div class="card">
+<div class="titulo naranja">TIPOS DE LÍMITES</div>
+
+<div class="tipo">
+<b>1. Límite en un punto</b><br>
+lim f(x)=L
+</div>
+
+<div class="tipo">
+<b>2. Límite lateral izquierdo</b><br>
+x → a⁻
+</div>
+
+<div class="tipo">
+<b>3. Límite lateral derecho</b><br>
+x → a⁺
+</div>
+
+<div class="tipo">
+<b>4. Límite al infinito</b><br>
+x → ∞
+</div>
+
+<div class="tipo">
+<b>5. Límite infinito</b><br>
+f(x) → ∞
+</div>
+
+</div>
+
+<div class="card">
+<div class="titulo rosa">¿CUÁNDO EXISTE UN LÍMITE?</div>
+
+<p>
+✔ Existe cuando:
+</p>
+
+<div class="formula">
+lim f(x) = lim f(x)
+</div>
+
+<p>
+Los límites laterales son iguales.
+</p>
+
+<hr><br>
+
+<p>
+❌ No existe cuando:
+</p>
+
+<div class="formula">
+lim f(x) ≠ lim f(x)
+</div>
+
+<p>
+Los límites laterales son diferentes.
+</p>
+
+</div>
+
+<div class="card">
+<div class="titulo azul">¿CÓMO SE RESUELVE?</div>
+
+<ol style="margin-left: 20px;">
+<li>Sustituir el valor al que tiende x.</li>
+<li>Si aparece un número normal → ese es el límite.</li>
+<li>Si aparece una indeterminación, aplicar técnicas.</li>
+</ol>
+
+<br>
+
+<ul style="margin-left: 20px;">
+<li>Factorización</li>
+<li>Racionalización</li>
+<li>Identidades trigonométricas</li>
+<li>Regla de L'Hôpital</li>
+</ul>
+
+</div>
+
+<div class="card">
+<div class="titulo verde">EJEMPLOS RÁPIDOS</div>
+
+<p><b>1.</b> lim(x²+3) cuando x→2 = 7</p>
+<br>
+<p><b>2.</b> lim(2x−1) cuando x→3 = 5</p>
+<br>
+<p><b>3.</b> lim(5/x) cuando x→∞ = 0</p>
+<br>
+<p><b>4.</b> lim(1/x) cuando x→0 = ∞</p>
+
+</div>
+
+</div>
+
+<div class="frase">
+El límite no pregunta dónde está la función,
+pregunta hacia dónde se dirige.
+</div>
+
+<div class="footer">
+💯 El límite es una aproximación, NO necesariamente el valor exacto.
+</div>
+<div class="contenedor-boton">
+</div>
+<a href="limites.html" class="boton-regresar">⬅ Regresar al Inicio</a>
+</div>
+
+</body>
+</html>
